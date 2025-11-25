@@ -1,38 +1,193 @@
-.App {
-  text-align: center;
+/* Neon Accent (C) - Black + Neon Blue */
+:root{
+  --bg:#050506;
+  --panel:#0b0b0c;
+  --muted:#9aa6b2;
+  --neon:#0ff; /* cyan neon */
+  --accent:#0bb7ff;
+  --danger:#ff4e4e;
+  --ok:#2ecc71;
+  --glass: rgba(255,255,255,0.03);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*{box-sizing:border-box}
+body,html,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#e6eef6;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Header */
+.neon-header{
+  height:160px;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.neon-header h1{
+  font-size:28px;
+  margin:0;
+  color:var(--neon);
+  text-shadow: 0 0 12px rgba(0,255,255,0.06);
+}
+.neon-header .subtitle{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:13px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Main */
+.neon-main{
+  max-width:1100px;
+  margin:28px auto;
+  padding:20px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Controls */
+.controls{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.left-controls, .right-controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.btn{
+  background:transparent;
+  color:var(--neon);
+  border:1px solid rgba(0,255,255,0.12);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.primary{
+  background: linear-gradient(90deg, rgba(0,255,255,0.06), rgba(11,183,255,0.06));
+  border:1px solid rgba(11,183,255,0.3);
+  color:var(--accent);
+  box-shadow: 0 4px 18px rgba(11,183,255,0.03);
+}
+.btn.danger{
+  background: linear-gradient(90deg, rgba(255,78,78,0.06), rgba(255,78,78,0.02));
+  border:1px solid rgba(255,78,78,0.25);
+  color:var(--danger);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* search and small input */
+.search{
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,0.03);
+  padding:8px 10px;
+  border-radius:8px;
+  color: #cfeaff;
 }
+.small {
+  color: var(--muted);
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:13px;
+}
+.small-input{
+  width:60px;
+  padding:6px 8px;
+  border-radius:6px;
+  background:var(--panel);
+  color:var(--neon);
+  border:1px solid rgba(0,255,255,0.06);
+}
+
+/* summary */
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  margin-bottom:8px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border:1px solid rgba(255,255,255,0.02);
+}
+.neon-count{
+  color:var(--neon);
+  font-weight:700;
+}
+
+/* table */
+.table-wrap{
+  margin-top:8px;
+  overflow:auto;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.neon-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:920px;
+}
+.neon-table thead th{
+  text-align:left;
+  padding:14px 12px;
+  font-size:13px;
+  color:var(--neon);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+}
+.neon-table tbody td{
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  color:#dfefff;
+  font-size:14px;
+}
+.row-reorder{
+  background: linear-gradient(90deg, rgba(255,78,78,0.02), transparent);
+  box-shadow: inset 0 0 0 1px rgba(255,78,78,0.02);
+}
+
+/* reorder cell badges */
+.reorder-cell { text-align:center; }
+.ok-badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(46,204,113,0.12);
+  color: var(--ok);
+  font-weight:700;
+  border:1px solid rgba(46,204,113,0.12);
+}
+
+/* empty */
+.empty{
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* footer */
+.neon-footer{
+  margin-top:18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* responsive */
+@media (max-width:920px){
+  .controls { flex-direction:column; align-items:stretch; gap:8px; }
+  .right-controls { justify-content:space-between; }
+  .neon-table{ min-width:700px; }
+}
+
+

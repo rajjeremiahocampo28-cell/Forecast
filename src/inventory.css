@@ -1,0 +1,59 @@
+.inventory-container {
+  padding: 40px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  font-family: "Arial", sans-serif;
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.analyze-btn {
+  background: #2d77ff;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.analyze-btn:hover {
+  background: #1f5bd6;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ddd;
+}
+
+.inventory-table th {
+  background: #f4f4f4;
+  font-weight: bold;
+}
+
+.reorder-row {
+  background: #ffe7e7;
+}
+
+.red {
+  color: #cc0000;
+  font-weight: 700;
+}
+
+.green {
+  color: #1fa91f;
+  font-weight: 700;
+}
